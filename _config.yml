@@ -25,4 +25,19 @@ plugins:
   - jekyll-redirect-from
   - jekyll-remote-theme
 
-exclude: ['README.md', 'LICENSE']
+# Post covers in the home listing. Minima 3.x (the pinned remote_theme) reads
+# `minima.show_excerpts`; Minima 2.5.1, which GitHub Pages still ships as the
+# default theme, reads the top-level key. Both are set, so the covers survive a
+# switch between the two the way they did not last time.
+minima:
+  show_excerpts: true
+show_excerpts: true
+
+# An explicit `exclude:` replaces Jekyll's defaults rather than adding to them,
+# so everything that must never be published has to be listed here.
+exclude:
+  - README.md
+  - LICENSE
+  - Gemfile
+  - Gemfile.lock
+  - vendor

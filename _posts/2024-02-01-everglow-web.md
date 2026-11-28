@@ -5,20 +5,20 @@ date:   2024-02-01 9:00:00 +0200
 categories: feed
 ---
 
-![finale](/assets/posts/finale.jpg)
+![finale](/assets/posts/finale.webp)
 
-Everglow now is [playable](https://aristarhys.itch.io/everglow-web) in web browser thanks to renpy 8 web export support.
+Everglow is now [playable](https://aristarhys.itch.io/everglow-web) in a web browser, thanks to Ren'Py 8's web export. The browser build has since been taken offline (defunct).
 
-It can be used as mobile-friendly experience (tested on IOS and Android).
+It can be used as a mobile-friendly experience (tested on iOS and Android).
 
-The extended support for this version are not planned and it's provided mostly as it is.
+Extended support for this version is not planned; it is provided mostly as it is.
 
-Desktop versions strongly suggested to be tried first.
+The desktop versions are strongly recommended to be tried first.
 
-The "real" mobile releases for IOS or Android are not planned.
+The "real" mobile releases for iOS or Android are not planned.
 
-The expansion to new platforms (i.e VKplay) is not planned.
+The expansion to new platforms (e.g. VK Play) is not planned.
 
-The new translations are not planned.
+New translations are not planned.
 
-The post release support cycle of VN is done.
+The post-release support cycle for the VN is over.

@@ -7,8 +7,8 @@ categories: feed
 
 ### Boosty and Patreon campaigns are discontinued.
 
-Boosty (defunct) and Patreon (defunct) are no longer supported, but work on "Sonata for an untuned cello" (defunct) will continue and have estimated soft deadline of delivery for *25 Dec 2023*.
+Boosty (defunct) and Patreon (defunct) are no longer supported, but work on "Sonata for an untuned cello" (defunct) will continue, with an estimated soft delivery deadline of *25 Dec 2023*.
 
-Pholph role and exclusive channels with updates will be preserved.
+The Pholph role and the exclusive update channels will be preserved.
 
-First chapter will be ready for the public release pretty soon, so stay tuned.
+The first chapter will be ready for public release pretty soon, so stay tuned.

@@ -1,6 +1,13 @@
 ---
 layout: base
 ---
+{%- comment -%}
+  Overrides the theme's page layout on purpose: minima's version prints
+  <h1 class="post-title">{{ page.title }}</h1>, and the Everglow page already
+  carries its own heading-free intro (the PEGI notice) with the title in the
+  nav, while /team is a redirect stub. Removing this file brings a second big
+  "Everglow" heading back.
+{%- endcomment -%}
 <article class="post">
   <div class="post-content">
     {{ content }}

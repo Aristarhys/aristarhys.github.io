@@ -254,6 +254,12 @@ table td { border: 1px solid var(--minima-table-border-color); }
 .post-list { margin-left: 0; list-style: none; }
 .post-list > li { margin-bottom: 30px; }
 
+/* Post covers. The listing prints each post's excerpt, which starts with the
+   post's first image, so the covers are capped to a banner — otherwise a
+   portrait cover (e.g. the 1080x1920 v1.4.0 art) fills the whole screen. The
+   22% crop bias keeps faces, which sit above centre in most of the art. */
+.post-list img { display: block; width: 100%; max-height: 300px; object-fit: cover; object-position: 50% 22%; border-radius: 3px; }
+
 .post-meta { font-size: 14px; color: var(--minima-brand-color); }
 
 .post-link { display: block; font-size: 1.5rem; }
@@ -288,3 +294,27 @@ table td { border: 1px solid var(--minima-table-border-color); }
 
 /** Grid helpers */
 @media screen and (min-width: 800px) { .one-half { width: calc(50% - (30px / 2)); } }
+
+/** Embeds (the Everglow page). Every frame is the width of the column and keeps
+    its own ratio, so the stack lines up on a desktop and nothing overflows or
+    gets clipped on a phone. */
+.embed { margin-bottom: 15px; max-width: 100%; }
+.embed iframe { display: block; width: 100%; height: 100%; border: 0; }
+.embed-video { aspect-ratio: 16 / 9; }
+
+/* The itch card reflows to any width but keeps its 167px height. */
+.embed-itch iframe { height: 167px; }
+
+/* Steam's widget is a fixed 646x190 canvas that does not reflow — stretching it
+   to the column width cut the Install button off. The wrapper reserves a box of
+   the right ratio and the frame is scaled to it (see the page script: CSS calc
+   cannot divide a length by a length into the <number> scale() needs). */
+.embed-steam { aspect-ratio: 646 / 190; overflow: hidden; }
+.embed-steam iframe {
+  width: 646px;
+  height: 190px;
+  transform-origin: 0 0;
+}
+
+/* PEGI badge in the age notice on the Everglow page. */
+.pegi { display: inline-block; background-color: #f5a200; color: #fefefe; padding: 3px; }

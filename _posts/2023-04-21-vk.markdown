@@ -5,10 +5,10 @@ date:   2023-04-21 18:00:00 +0200
 categories: feed
 ---
 
-### 7coreloops now have VK page.
+### 7CoreLoops now has a VK page.
 
-For now it's for publishing "Sonata" (🇷🇺 16+ version), but it's still worth checking our vk page (defunct).
+For now it's for publishing "Sonata" (the 🇷🇺 16+ version), but our VK page is still worth a look (defunct).
 
 ### Ratings are set
 
-Our projects now have "suggested" [PEGI](https://pegi.info/) / RARS ratings just to be sure our content properly aligned with consumers.
+Our projects now have "suggested" [PEGI](https://pegi.info/) / RARS ratings, just to be sure our content is properly aligned with consumers.

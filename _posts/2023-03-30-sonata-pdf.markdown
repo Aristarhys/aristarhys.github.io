@@ -5,8 +5,8 @@ date:   2023-03-30 8:00:00 +0200
 categories: feed
 ---
 
-### "Sonata For An Untuned Cello" intro available for public.
+### "Sonata For An Untuned Cello" intro available to the public.
 
-First 10 pages of web comic available in english (defunct) or russian(defunct).
+The first 10 pages of the web comic are available in English (defunct) or Russian (defunct).
 
-Feel free to leave your impression at our discord (defunct).
+Feel free to leave your impressions on our Discord (defunct).
