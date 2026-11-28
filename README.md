@@ -35,20 +35,46 @@ result lands in `_site/` on the host.
 
 ## Updating Jekyll
 
-Two pins have to move together, or local previews drift from the published site:
+Three things move together:
 
-* `gem "github-pages"` in the [Gemfile](Gemfile), and
+* `gem "github-pages"` in the [Gemfile](Gemfile),
+* `Gemfile.lock`, and
 * `actions/jekyll-build-pages@…` in the workflow.
 
-Check what Pages runs at https://pages.github.com/versions/ and what the action
-bundles in
-[its Gemfile](https://github.com/actions/jekyll-build-pages/blob/main/Gemfile),
-then follow the
-[Pages docs](https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll):
+Why the lockfile is fussy: before building, the action checks this repo's
+Gemfile against the gems inside its own image (`bundle check --dry-run`, in its
+entrypoint) and prints
+
+> The github-pages gem can't satisfy your Gemfile's dependencies.
+
+when they disagree. The build still runs — on the image's versions — but the
+warning means your lockfile no longer describes what publishes the site. So
+resolve the lock with the image's own gems instead of the newest ones on
+rubygems:
 
 ```shell
-bundle update github-pages
+docker run --rm --entrypoint bash -v "${PWD}:/src" -w /src \
+  ghcr.io/actions/jekyll-build-pages:v1.0.13 \
+  -c "bundle lock --local && bundle lock --add-platform x64-mingw-ucrt"
 ```
 
-`Gemfile.lock` is committed on purpose — it is what makes the local Jekyll
-version reproducible.
+The `--add-platform` keeps Windows in the lock for local previews; `bundle lock
+--local` needs no network beyond that. Then check the same warning cannot fire:
+
+```shell
+docker run --rm --entrypoint bash -v "${PWD}:/src" \
+  ghcr.io/actions/jekyll-build-pages:v1.0.13 \
+  -c "bundle check --dry-run --gemfile /src/Gemfile"
+```
+
+A matching bump means: `github-pages` in both the Gemfile and the action tag,
+then the two commands above. What Pages runs is at
+https://pages.github.com/versions/; what the action bundles is in
+[its Gemfile](https://github.com/actions/jekyll-build-pages/blob/main/Gemfile).
+The [Pages docs](https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll)
+cover the rest.
+
+Two things worth knowing: `webrick` is not in the Gemfile on purpose — it is a
+dependency of `github-pages`, so `bundle exec jekyll serve` gets it from there —
+and every extra gem you add here is a gem the action's image must also have,
+which is exactly what that warning is about.
